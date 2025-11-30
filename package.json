@@ -12,6 +12,7 @@
   "devDependencies": {
     "vite": "npm:rolldown-vite@7.2.5",
     "vitest": "^4.0.14"
+
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.2.5"
