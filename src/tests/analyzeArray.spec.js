@@ -39,4 +39,11 @@ describe('analyzeArray', () => {
       expect(analyzeArray([12.4, -5, -2, 20]).min).toBe(-5);
     });
   });
+
+  describe('max', () => {
+    it('returns the max number in the array', () => {
+      expect(analyzeArray([5, 10, 2, 6]).max).toBe(10);
+      expect(analyzeArray([12.4, -5, -2, 20]).max).toBe(20);
+    });
+  });
 });
