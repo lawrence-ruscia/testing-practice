@@ -1,0 +1,35 @@
+import { describe, it, expect, beforeAll } from 'vitest';
+import { analyzeArray } from '../exercises/analyzeArray';
+
+describe('analyzeArray', () => {
+  it('has an average property', () => {
+    expect(analyzeArray([])).toHaveProperty('average');
+  });
+
+  it('has a min property', () => {
+    expect(analyzeArray([])).toHaveProperty('min');
+  });
+
+  it('has a max property', () => {
+    expect(analyzeArray([])).toHaveProperty('max');
+  });
+
+  it('has a length property', () => {
+    expect(analyzeArray([])).toHaveProperty('length');
+  });
+
+  it('throws an error when given a non-number item in the array', () => {
+    const errMsg = 'Non-number items in the array are not allowed';
+    expect(() => analyzeArray([10, 's', 30])).toThrow(errMsg);
+    expect(() => analyzeArray([31, 32, '$'])).toThrow(errMsg);
+    expect(() => analyzeArray([1, 2, 3])).not.toThrow(errMsg);
+  });
+
+  describe('analyze', () => {
+    it('returns the average of all the numbers in the array', () => {
+      expect(analyzeArray([10, 20, 30, 40]).average).toBe(25);
+      expect(analyzeArray([31.2, 32.3, 33.4, 34.5]).average).toBeCloseTo(32.85);
+      expect(analyzeArray([10, -5, 12.4]).average).toBeCloseTo(5.8);
+    });
+  });
+});
