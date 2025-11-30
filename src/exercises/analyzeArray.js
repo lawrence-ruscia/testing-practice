@@ -1,4 +1,6 @@
 export const analyzeArray = (arr) => {
+  if (arr.length === 0) throw new Error('Array cannot be empty');
+
   const containsOnlyNumbers = arr.every((item) => typeof item === 'number');
 
   if (!containsOnlyNumbers) {
@@ -10,5 +12,5 @@ export const analyzeArray = (arr) => {
   const min = Math.min(...arr);
   const max = Math.max(...arr);
 
-  return { average, min, max, length: 0 };
+  return { average, min, max, length: arr.length };
 };
