@@ -7,5 +7,7 @@ export const analyzeArray = (arr) => {
 
   const average = arr.reduce((acc, curr) => acc + curr, 0) / arr.length;
 
-  return { average, min: 0, max: 0, length: 0 };
+  const min = Math.min(...arr);
+
+  return { average, min, max: 0, length: 0 };
 };

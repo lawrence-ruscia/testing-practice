@@ -32,4 +32,11 @@ describe('analyzeArray', () => {
       expect(analyzeArray([10, -5, 12.4]).average).toBeCloseTo(5.8);
     });
   });
+
+  describe('min', () => {
+    it('returns the min number in the array', () => {
+      expect(analyzeArray([5, 10, 2, 6]).min).toBe(2);
+      expect(analyzeArray([12.4, -5, -2, 20]).min).toBe(-5);
+    });
+  });
 });
