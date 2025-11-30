@@ -41,6 +41,7 @@ describe('calculator', () => {
       expect(calculator.divide(10, 10)).toBe(1);
       expect(calculator.divide(-15, 5)).toBe(-3);
       expect(calculator.divide(-15, -5)).toBe(3);
+      expect(calculator.divide(7, 2)).toBe(3.5); // fractional case
     });
 
     it('throws an error when a number is divided by 0', () => {
@@ -57,6 +58,23 @@ describe('calculator', () => {
       expect(() => calculator.divide('s', -1)).toThrow(errMsg);
       expect(() => calculator.divide(1, 'x')).toThrow(errMsg);
       expect(() => calculator.divide([], () => {})).toThrow(errMsg);
+    });
+  });
+
+  describe('multiply()', () => {
+    it('returns the product when given two numbers', () => {
+      expect(calculator.multiply(5, 2)).toBe(10);
+      expect(calculator.multiply(10, 1)).toBe(10);
+      expect(calculator.multiply(-2, 2)).toBe(-4);
+      expect(calculator.multiply(-3, -3)).toBe(9);
+      expect(calculator.multiply(7, 0)).toBe(0);
+    });
+
+    it('throws an error when given a non-number input', () => {
+      const errMsg = 'Input must be a number';
+      expect(() => calculator.multiply('s', -1)).toThrow(errMsg);
+      expect(() => calculator.multiply(1, 'x')).toThrow(errMsg);
+      expect(() => calculator.multiply([], () => {})).toThrow(errMsg);
     });
   });
 });
