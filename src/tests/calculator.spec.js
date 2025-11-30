@@ -34,4 +34,29 @@ describe('calculator', () => {
       expect(() => calculator.add([], () => {})).toThrow(errMsg);
     });
   });
+
+  describe('divide()', () => {
+    it('returns the quotient when given two numbers', () => {
+      expect(calculator.divide(10, 2)).toBe(5);
+      expect(calculator.divide(10, 10)).toBe(1);
+      expect(calculator.divide(-15, 5)).toBe(-3);
+      expect(calculator.divide(-15, -5)).toBe(3);
+    });
+
+    it('throws an error when a number is divided by 0', () => {
+      expect(() => calculator.divide(10, 0)).toThrow(
+        'Cannot divide a number by 0'
+      );
+      expect(() => calculator.divide(-5, 0)).toThrow(
+        'Cannot divide a number by 0'
+      );
+    });
+
+    it('throws an error when given a non-number input', () => {
+      const errMsg = 'Input must be a number';
+      expect(() => calculator.divide('s', -1)).toThrow(errMsg);
+      expect(() => calculator.divide(1, 'x')).toThrow(errMsg);
+      expect(() => calculator.divide([], () => {})).toThrow(errMsg);
+    });
+  });
 });

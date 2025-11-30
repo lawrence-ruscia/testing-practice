@@ -12,4 +12,13 @@ export const calculator = {
 
     return x - y;
   },
+
+  divide: (x, y) => {
+    if (typeof x !== 'number' || typeof y !== 'number')
+      throw new Error('Input must be a number');
+
+    if (y === 0) throw new Error('Cannot divide a number by 0');
+
+    return x / y;
+  },
 };
