@@ -6,6 +6,18 @@ describe('calculator', () => {
     expect(calculator).toHaveProperty('add');
   });
 
+  it('has an subtract() method', () => {
+    expect(calculator).toHaveProperty('subtract');
+  });
+
+  it('has an divide() method', () => {
+    expect(calculator).toHaveProperty('divide');
+  });
+
+  it('has an multiply() method', () => {
+    expect(calculator).toHaveProperty('multiply');
+  });
+
   describe('add()', () => {
     it('returns the sum when given two numbers', () => {
       expect(calculator.add(5, 10)).toBe(15);
